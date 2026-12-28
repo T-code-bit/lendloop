@@ -1,0 +1,1 @@
+import {internalQuery} from './_generated/server'; export const list=internalQuery({args:{},handler:async ctx=>{const now=Date.now(); const r=await ctx.db.query('requests').withIndex('by_status_end',q=>q.eq('status','approved').lt('end',now)).collect(); return r.map(x=>({requestId:x._id,borrowerId:x.borrowerId,end:x.end,reminderSentAt:x.reminderSentAt??null}));}});
