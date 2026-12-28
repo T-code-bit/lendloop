@@ -1,1 +1,12 @@
-import './globals.css'; import {ClerkProvider} from '@clerk/nextjs'; export const metadata={title:'LendLoop',description:'Borrow what you need. Lend what you don’t.'}; export default function Root({children}:{children:React.ReactNode}){const body=<html lang='en'><body>{children}</body></html>; return process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?<ClerkProvider>{body}</ClerkProvider>:body;}
+import './globals.css';
+import Providers from '@/components/Providers';
+export const metadata = { title: 'LendLoop', description: 'Borrow what you need. Lend what you don’t.' };
+export default function Root({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}

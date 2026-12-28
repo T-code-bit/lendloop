@@ -10,7 +10,7 @@ Next.js (App Router) · Clerk auth · Convex data/backend · n8n automation · T
 - Public page: read-only available tools (**name + category only, no owner details**), "Sign in to lend or borrow" (Clerk).
 - Signed-in: list tools (name/category/condition/description), request a date range, approve/decline incoming, mark returned; category filter; **My listings / My requests / Incoming requests**; automation activity on requests.
 - Roles: `user` (own listings/requests only) and `admin` (remove any listing, view all loans, mark Trusted Lender). **Enforced inside Convex functions** (`convex/lendloop.ts`) via Clerk identity → `users` table, never only in the UI. Overlap checks prevent double-booking approved loans.
-- Without Clerk/Convex keys the UI runs as a local demo board so reviewers can click through; wiring keys switches on the real backend paths.
+- Live: https://lendloopnexus.vercel.app · https://lendloop.tribaltechnexus.co.ke — Clerk auth (sign-up/sign-in) + Convex backend wired end to end; public board reads Convex, signed-in users list/request/approve against Convex with roles enforced server-side. Without keys the UI falls back to a local demo board.
 
 ## n8n automation (`n8n/`)
 1. `01-request-notification.json` — Convex action POSTs a data-minimised payload (event + request id only, no names/emails) to an n8n webhook, **HMAC-SHA256 signed** (`x-lendloop-signature`); workflow verifies, then mock-notifies (swap node for email/Slack). Convex retries 3× with backoff and records an idempotency key first, so retries don't duplicate.
