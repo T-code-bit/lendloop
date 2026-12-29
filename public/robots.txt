@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lendloop.tribaltechnexus.co.ke/sitemap.xml
