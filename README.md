@@ -1,7 +1,25 @@
 # LendLoop — neighbourhood tool-lending board
 
 **Borrow what you need. Lend what you don't.**
-Take-home build by Brian Olela. AI assistance disclosure: an LLM assistant was used to help write code and documentation for this take-home; architecture, security decisions and final review are the applicant's responsibility, and he can walk through every part in interview.
+
+[![Live demo](https://img.shields.io/badge/Live-lendloop.tribaltechnexus.co.ke-0B3D2E?style=for-the-badge)](https://lendloop.tribaltechnexus.co.ke)
+[![Next.js](https://img.shields.io/badge/Next.js-App_Router-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+
+A full-stack community lending platform by **Brian Olela** — neighbours list tools, request date ranges, approve or decline loans, and track returns, with roles and privacy enforced on the server, not just hidden in the UI.
+
+**Live:** [lendloop.tribaltechnexus.co.ke](https://lendloop.tribaltechnexus.co.ke) · [lendloopnexus.vercel.app](https://lendloopnexus.vercel.app)
+
+## Highlights
+
+- **Real auth + backend** — Clerk sign-up/sign-in wired to Convex; the public board reads live data, signed-in users list, request and approve against the backend.
+- **Server-side roles** — `user` sees only their own listings/requests; `admin` can remove listings, view all loans and mark Trusted Lenders. Enforced inside Convex functions via Clerk identity.
+- **Privacy by design** — public visitors see tool name + category only, never owner details; automation payloads carry ids, not personal data.
+- **No double-booking** — overlap checks reject conflicting approved loans.
+- **Signed automation** — n8n workflows with HMAC-SHA256 signatures, retries with backoff, and idempotency keys so notifications never duplicate.
+- **Tested rules** — loan/overlap logic covered by `npm test`.
+
+> Take-home build. AI assistance disclosure: an LLM assistant helped write code and documentation; architecture, security decisions and final review are the applicant's responsibility, and he can walk through every part in interview.
 
 ## Stack
 Next.js (App Router) · Clerk auth · Convex data/backend · n8n automation · TypeScript.
